@@ -315,11 +315,11 @@
   const envelopeSubtitleEl = document.getElementById("envelope-subtitle");
 
   slipNameEl.textContent = guest.envelopeLabel;
-  peekTitleEl.textContent = guest.formal
+  peekTitleEl.textContent = !guest.hasRole
     ? `Для ${guest.fullName}`
     : `${guest.name}, тебя ждут!`;
-  envelopeSubtitleEl.textContent = guest.formal
-    ? "Тёплый личный конверт от Насти — нажмите, чтобы открыть."
+  envelopeSubtitleEl.textContent = !guest.hasRole
+    ? "Тёплый личный конверт от Насти — нажми, чтобы открыть."
     : "Личный денежный конверт от Насти. Нажми, чтобы вскрыть и узнать детали 9 января.";
 
   // Обработчик открытия конверта
@@ -362,12 +362,12 @@
    * 6. Рендер приглашения и интерактивных блоков
    * =================================================== */
   function renderLetter(g) {
-    const introText = g.formal ? g.vipMessage : g.intro;
+    const introText = !g.hasRole ? g.vipMessage : g.intro;
 
     let bodyHtml = `
       <div class="paper-card">
         <div class="letter-header">
-          <span class="letter-kicker">${g.formal ? "Личное приглашение" : "Закрытая встреча • 2000s"}</span>
+          <span class="letter-kicker">${!g.hasRole ? "Личное приглашение" : "Закрытая встреча • 2000s"}</span>
           <h1 class="letter-title">${escapeHtml(g.greeting)}</h1>
           <p class="letter-intro">${escapeHtml(introText)}</p>
         </div>

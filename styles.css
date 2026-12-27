@@ -1,16 +1,16 @@
 :root {
-  --bg-deep: #061712;
-  --bg-emerald: #0b2a21;
-  --bg-glow: #164435;
+  --bg-deep: #190411;
+  --bg-emerald: #2c071e;
+  --bg-glow: #520934;
 
   --gold: #d9b466;
   --gold-bright: #f2d58b;
   --gold-dark: #9c7933;
 
-  --env-dark: #0b3327;
-  --env-mid: #104535;
-  --env-light: #165643;
-  --env-pocket: #0e3d2f;
+  --env-dark: #9e004f;
+  --env-mid: #d90368;
+  --env-light: #ff1e8e;
+  --env-pocket: #c2025c;
 
   --paper: #fcf7ec;
   --paper-warm: #f5ecda;
@@ -49,10 +49,10 @@ body {
   font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--paper);
   background:
-    radial-gradient(circle at 50% 18%, rgba(217, 180, 102, 0.15) 0%, rgba(22, 68, 53, 0.35) 35%, transparent 68%),
-    radial-gradient(circle at 12% 85%, rgba(16, 69, 53, 0.55) 0%, transparent 55%),
-    radial-gradient(circle at 88% 78%, rgba(140, 104, 38, 0.16) 0%, transparent 50%),
-    linear-gradient(160deg, #071913 0%, #0b261e 48%, #040f0c 100%);
+    radial-gradient(circle at 50% 18%, rgba(255, 30, 142, 0.24) 0%, rgba(168, 0, 84, 0.28) 34%, transparent 68%),
+    radial-gradient(circle at 12% 85%, rgba(217, 3, 104, 0.25) 0%, transparent 55%),
+    radial-gradient(circle at 88% 78%, rgba(217, 180, 102, 0.16) 0%, transparent 50%),
+    linear-gradient(160deg, #1a0411 0%, #2a071d 48%, #10020a 100%);
   background-attachment: fixed;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -105,7 +105,7 @@ body::before {
   padding: 7px 14px;
   border-radius: 999px;
   border: 1px solid rgba(217, 180, 102, 0.42);
-  background: rgba(7, 25, 19, 0.72);
+  background: rgba(26, 4, 17, 0.76);
   backdrop-filter: blur(8px);
   font-family: "IBM Plex Mono", monospace;
   font-size: 11px;
@@ -220,7 +220,7 @@ body::before {
   background:
     radial-gradient(circle at 20% 25%, rgba(242, 213, 139, 0.14) 0%, transparent 50%),
     linear-gradient(155deg, var(--env-light) 0%, var(--env-mid) 45%, var(--env-dark) 100%);
-  border: 1.5px solid rgba(217, 180, 102, 0.55);
+  border: 1.5px solid rgba(255, 224, 150, 0.72);
   box-shadow: var(--shadow-deep), inset 0 0 0 5px rgba(217, 180, 102, 0.12);
   overflow: visible;
 }
@@ -295,9 +295,9 @@ body::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #124b3a 0%, #0d3a2c 50%, #0b3125 100%);
+  background: linear-gradient(135deg, #e80a75 0%, #c7025f 50%, #a3004e 100%);
   clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
-  border-top: 1px solid rgba(217, 180, 102, 0.2);
+  border-top: 1px solid rgba(255, 224, 150, 0.28);
 }
 
 .envelope-front::after {
@@ -305,10 +305,10 @@ body::before {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 100%, rgba(242, 213, 139, 0.16) 0%, transparent 65%),
-    linear-gradient(180deg, rgba(16, 69, 53, 0.96) 0%, rgba(8, 36, 27, 0.98) 100%);
+    radial-gradient(circle at 50% 100%, rgba(255, 198, 228, 0.22) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(235, 12, 118, 0.96) 0%, rgba(173, 0, 85, 0.98) 100%);
   clip-path: polygon(0 100%, 50% 42%, 100% 100%);
-  border-top: 1px solid rgba(217, 180, 102, 0.35);
+  border-top: 1px solid rgba(255, 224, 150, 0.42);
 }
 
 /* Gold diagonal seams on pocket */
@@ -317,6 +317,8 @@ body::before {
   inset: 0;
   z-index: 4;
   pointer-events: none;
+  overflow: hidden;
+  border-radius: 9px;
 }
 
 .pocket-seam::before,
@@ -348,7 +350,7 @@ body::before {
   z-index: 5;
   font-family: "Playfair Display", Georgia, serif;
   font-weight: 700;
-  color: rgba(242, 213, 139, 0.22);
+  color: rgba(255, 236, 180, 0.28);
   pointer-events: none;
   line-height: 1;
 }
@@ -415,9 +417,9 @@ body::before {
   top: 52%;
   transform: translateY(-50%) rotate(-14deg);
   z-index: 5;
-  border: 1.5px solid rgba(214, 72, 62, 0.85);
-  background: rgba(169, 40, 40, 0.14);
-  color: #ffb8af;
+  border: 1.5px solid rgba(255, 232, 168, 0.9);
+  background: rgba(74, 2, 37, 0.45);
+  color: #fff3cf;
   font-family: "IBM Plex Mono", monospace;
   font-size: 8.5px;
   font-weight: 600;
@@ -448,7 +450,7 @@ body::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #1b654e 0%, #114736 72%, #0d3a2c 100%);
+  background: linear-gradient(180deg, #ff339c 0%, #e0056f 68%, #bd025c 100%);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.42));
 }
@@ -688,20 +690,20 @@ body::before {
   margin-top: 6px;
   font-size: 13px;
   font-weight: 600;
-  color: #0e4a38;
+  color: #b50358;
   text-decoration: none;
-  border-bottom: 1px dashed rgba(14, 74, 56, 0.45);
+  border-bottom: 1px dashed rgba(181, 3, 88, 0.45);
 }
 
 .map-link:hover {
-  color: #083326;
+  color: #850040;
   border-bottom-style: solid;
 }
 
 /* Vibe & Comfort Box */
 .vibe-box {
-  background: linear-gradient(135deg, rgba(16, 69, 53, 0.08) 0%, rgba(217, 180, 102, 0.13) 100%);
-  border: 1px solid rgba(16, 69, 53, 0.2);
+  background: linear-gradient(135deg, rgba(217, 3, 104, 0.08) 0%, rgba(217, 180, 102, 0.14) 100%);
+  border: 1px solid rgba(217, 3, 104, 0.22);
   border-radius: var(--radius-md);
   padding: 16px;
   margin-bottom: 20px;
@@ -711,7 +713,7 @@ body::before {
   margin: 0 0 6px;
   font-size: 14px;
   font-weight: 800;
-  color: #0f3f30;
+  color: #9c024c;
   display: flex;
   align-items: center;
   gap: 7px;
@@ -766,14 +768,14 @@ body::before {
 
 .dossier-sealed {
   background:
-    radial-gradient(circle at 80% 20%, rgba(217, 180, 102, 0.16) 0%, transparent 55%),
-    linear-gradient(150deg, #10372b 0%, #09221a 100%);
+    radial-gradient(circle at 80% 20%, rgba(255, 30, 142, 0.22) 0%, transparent 55%),
+    linear-gradient(150deg, #75043a 0%, #3d0220 100%);
   color: var(--paper);
   padding: 24px 18px;
   text-align: center;
   border: 1.5px solid rgba(217, 180, 102, 0.45);
   border-radius: var(--radius-md);
-  box-shadow: 0 12px 30px rgba(8, 28, 21, 0.28);
+  box-shadow: 0 12px 30px rgba(61, 2, 32, 0.3);
 }
 
 .sealed-tag {
@@ -933,7 +935,7 @@ body::before {
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #0e4635;
+  color: #a1034f;
 }
 
 .dossier-text {
@@ -1052,10 +1054,10 @@ body::before {
 }
 
 .choice-pill.selected {
-  border-color: #0e4a38;
-  background: #e9f3ee;
-  color: #093527;
-  box-shadow: 0 4px 14px rgba(14, 74, 56, 0.14);
+  border-color: #c90462;
+  background: #fceaf3;
+  color: #7a023c;
+  box-shadow: 0 4px 14px rgba(201, 4, 98, 0.14);
 }
 
 .choice-radio {
@@ -1069,8 +1071,8 @@ body::before {
 }
 
 .choice-pill.selected .choice-radio {
-  border-color: #0e4a38;
-  background: #0e4a38;
+  border-color: #c90462;
+  background: #c90462;
 }
 
 .choice-pill.selected .choice-radio::after {
@@ -1091,7 +1093,7 @@ body::before {
   margin: 0 0 6px;
   font-size: 13.5px;
   font-weight: 800;
-  color: #0f3f30;
+  color: #9c024c;
 }
 
 .sauna-desc {
@@ -1118,14 +1120,14 @@ body::before {
   padding: 14px 18px;
   border-radius: 12px;
   border: 0;
-  background: linear-gradient(135deg, #135943 0%, #0b3a2b 100%);
+  background: linear-gradient(135deg, #e00770 0%, #a30250 100%);
   color: #fffdf7;
   font-family: inherit;
   font-size: 14.5px;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 10px 24px rgba(11, 58, 43, 0.28);
+  box-shadow: 0 10px 24px rgba(163, 2, 80, 0.3);
   transition: transform 0.2s ease, filter 0.2s ease;
 }
 
@@ -1229,7 +1231,7 @@ body::before {
   padding: 10px 18px;
   border-radius: 999px;
   border: 1px solid rgba(217, 180, 102, 0.55);
-  background: rgba(7, 25, 19, 0.85);
+  background: rgba(42, 7, 29, 0.9);
   color: var(--gold-bright);
   font-family: inherit;
   font-size: 13px;
@@ -1240,7 +1242,7 @@ body::before {
 
 .btn-cash-rain:hover {
   transform: translateY(-1px);
-  background: rgba(16, 69, 53, 0.92);
+  background: rgba(173, 0, 85, 0.94);
 }
 
 .footer-sign {
@@ -1281,7 +1283,7 @@ body::before {
   left: 50%;
   bottom: 24px;
   transform: translateX(-50%) translateY(20px);
-  background: #0d3a2c;
+  background: #8f0347;
   color: var(--gold-bright);
   border: 1px solid rgba(217, 180, 102, 0.55);
   padding: 10px 18px;

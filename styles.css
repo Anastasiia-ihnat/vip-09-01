@@ -945,14 +945,16 @@ body::before {
   color: var(--ink-soft);
 }
 
-.known-list {
+.known-list,
+.demo-roles-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
   margin-top: 8px;
 }
 
-.known-item {
+.known-item,
+.demo-role-item {
   background: #f5efe2;
   border-left: 3px solid var(--gold-dark);
   border-radius: 6px;

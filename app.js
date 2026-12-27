@@ -308,18 +308,35 @@
     return;
   }
 
-  document.title = `${guest.envelopeLabel} — Закрытая встреча 9 января`;
+  document.title = guest.isDemo
+    ? `${guest.envelopeLabel} — Интерактивное приглашение`
+    : `${guest.envelopeLabel} — Закрытая встреча 9 января`;
 
-  // Заполняем конверт
+  // Заполняем конверт и бейдж
   const slipNameEl = document.getElementById("slip-name");
   const peekTitleEl = document.getElementById("peek-title");
   const envelopeSubtitleEl = document.getElementById("envelope-subtitle");
+
+  if (guest.isDemo) {
+    const topBadgeText = document.querySelector(".top-badge span:last-child");
+    const peekKickerEl = document.querySelector(".peek-kicker");
+    const peekMetaEl = document.querySelector(".peek-meta");
+    const waxDateEl = document.querySelector(".wax-seal-date");
+    const waxSubEl = document.querySelector(".wax-seal-sub");
+    if (topBadgeText) topBadgeText.textContent = "Закрытая встреча • VIP • 2000s";
+    if (peekKickerEl) peekKickerEl.textContent = "VIP • 2000s • DEMO";
+    if (peekMetaEl) peekMetaEl.textContent = "Секретная локация";
+    if (waxDateEl) waxDateEl.textContent = "VIP";
+    if (waxSubEl) waxSubEl.textContent = "2000s";
+  }
 
   slipNameEl.textContent = guest.envelopeLabel;
   peekTitleEl.textContent = !guest.hasRole
     ? guest.envelopeLabel
     : `${guest.name}, тебя ждут!`;
-  envelopeSubtitleEl.textContent = !guest.hasRole
+  envelopeSubtitleEl.textContent = guest.isDemo
+    ? "Личный денежный конверт от Насти. Нажми, чтобы вскрыть и оценить атмосферу!"
+    : !guest.hasRole
     ? "Тёплый личный конверт от Насти — нажми, чтобы открыть."
     : "Личный денежный конверт от Насти. Нажми, чтобы вскрыть и узнать детали 9 января.";
 
@@ -368,11 +385,20 @@
     let bodyHtml = `
       <div class="paper-card">
         <div class="letter-header">
-          <span class="letter-kicker">${!g.hasRole ? "Личное приглашение" : "Закрытая встреча • 2000s"}</span>
+          <span class="letter-kicker">${
+            g.isDemo
+              ? "Демо-конверт • 2000s"
+              : !g.hasRole
+              ? "Личное приглашение"
+              : "Закрытая встреча • 2000s"
+          }</span>
           <h1 class="letter-title">${escapeHtml(g.greeting)}</h1>
           <p class="letter-intro">${escapeHtml(introText)}</p>
         </div>
+    `;
 
+    if (!g.isDemo) {
+      bodyHtml += `
         <div class="info-grid">
           <div class="info-cell">
             <span class="info-label">Когда отмечаем</span>
@@ -392,9 +418,123 @@
             </a>
           </div>
         </div>
-    `;
+      `;
+    }
 
-    if (g.hasRole) {
+    if (g.hasRole && g.isDemo) {
+      const demoRolesHtml = (g.demoRoles || [])
+        .map(
+          (item) => `
+          <div class="demo-role-item">
+            <span class="known-name">${escapeHtml(item.icon)} ${escapeHtml(item.title)}</span> — ${escapeHtml(item.hint)}
+          </div>
+        `
+        )
+        .join("");
+
+      bodyHtml += `
+        <div class="vibe-box" style="margin-top: 20px;">
+          <h2 class="vibe-box-title">✨ Вайб и одежда: ${escapeHtml(config.vibeTitle)}</h2>
+          <p><strong>Главное — максимальный комфорт!</strong> ${escapeHtml(config.comfortRule)}</p>
+        </div>
+
+        <div class="gift-box">
+          <h2 class="gift-box-title">🎁 ${escapeHtml(config.giftTitle)}</h2>
+          <p>${escapeHtml(config.giftText)}</p>
+        </div>
+
+        <div class="dossier-shell" id="dossier-shell">
+          <div class="dossier-sealed" id="dossier-sealed">
+            <span class="sealed-tag">🔒 Засекреченный конверт</span>
+            <h2 class="sealed-title">Загадочные образы вечера</h2>
+            <p class="sealed-desc">
+              Внутри — завуалированные роли закрытой встречи (без спойлеров, дат и адресов!).
+            </p>
+            <button type="button" class="btn-reveal" id="btn-reveal-role">
+              🔐 Посмотреть скрытые образы игры
+            </button>
+          </div>
+
+          <div class="dossier-open hidden" id="dossier-open">
+            <span class="secret-stamp">Совершенно секретно</span>
+            <div class="role-kicker">Засекреченные образы игры</div>
+            <div class="role-head">
+              <span class="role-emoji">${escapeHtml(g.roleIcon)}</span>
+              <div>
+                <h2 class="role-title">${escapeHtml(g.role)}</h2>
+                <p class="role-subtitle">${escapeHtml(g.roleSubtitle)}</p>
+              </div>
+            </div>
+
+            <div class="dossier-block">
+              <h3 class="dossier-block-title">Кто скрывается в этой комнате (без спойлеров)</h3>
+              <div class="demo-roles-list">${demoRolesHtml}</div>
+            </div>
+
+            <div class="dossier-block">
+              <h3 class="dossier-block-title">Как это работает</h3>
+              <p class="dossier-text">${escapeHtml(g.mission)}</p>
+            </div>
+
+            <div class="conspiracy-box">
+              <h3 class="conspiracy-title">⚠️ Полная конспирация</h3>
+              <p class="conspiracy-text">${escapeHtml(g.secrecyRule)}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rsvp-section" id="rsvp-section">
+          <h2 class="rsvp-title">Дай знать, как планируешь</h2>
+          <p class="rsvp-sub">Пример интерактивной анкеты — гость выбирает вариант, и открывается готовое сообщение для Насти.</p>
+
+          <div class="pill-group" id="attendance-group">
+            <button type="button" class="choice-pill selected" data-attendance="overnight">
+              <span class="choice-radio"></span>
+              <span>🛏️ ${escapeHtml(config.rsvpOptions.overnight.label)}</span>
+            </button>
+            <button type="button" class="choice-pill" data-attendance="noOvernight">
+              <span class="choice-radio"></span>
+              <span>🚕 ${escapeHtml(config.rsvpOptions.noOvernight.label)}</span>
+            </button>
+            <button type="button" class="choice-pill" data-attendance="decline">
+              <span class="choice-radio"></span>
+              <span>😔 ${escapeHtml(config.rsvpOptions.decline.label)}</span>
+            </button>
+          </div>
+
+          <div class="sauna-block" id="sauna-block">
+            <h3 class="sauna-heading">По поводу реальной сауны в доме</h3>
+            <p class="sauna-desc">${escapeHtml(config.saunaPrompt)}</p>
+            <div class="pill-group" id="sauna-group">
+              <button type="button" class="choice-pill selected" data-sauna="no">
+                <span class="choice-radio"></span>
+                <span>🥂 ${escapeHtml(config.saunaOptions.no.label)}</span>
+              </button>
+              <button type="button" class="choice-pill" data-sauna="yes">
+                <span class="choice-radio"></span>
+                <span>🧖 ${escapeHtml(config.saunaOptions.yes.label)}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="rsvp-preview" id="rsvp-preview"></div>
+
+          <div class="send-actions">
+            <a class="btn-primary" id="btn-tg" href="#" target="_blank" rel="noopener noreferrer">
+              ✈️ Отправить ответ Насте в Telegram
+            </a>
+            <div class="send-row-secondary">
+              <a class="btn-secondary" id="btn-wa" href="#" target="_blank" rel="noopener noreferrer">
+                💬 WhatsApp
+              </a>
+              <button type="button" class="btn-secondary" id="btn-copy-rsvp">
+                📋 Скопировать ответ
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (g.hasRole) {
       // Игровое приглашение с ролью и анкетой
       const knownItemsHtml = g.knownInfo
         .map(
@@ -546,7 +686,11 @@
           <button type="button" class="btn-cash-rain" id="btn-cash-rain">
             💸 Подбросить ещё долларов
           </button>
-          <span class="footer-sign">С теплом, ${escapeHtml(config.hostName)} • Одесса, 2027</span>
+          <span class="footer-sign">${
+            g.isDemo
+              ? `С теплом, ${escapeHtml(config.hostName)} ✨`
+              : `С теплом, ${escapeHtml(config.hostName)} • Одесса, 2027`
+          }</span>
         </div>
       </div>
     `;
@@ -603,6 +747,13 @@
 
     function buildRsvpMessage() {
       const attText = config.rsvpOptions[attendance].shortText;
+      if (g.isDemo) {
+        if (attendance === "decline") {
+          return `Привет, Настя! Это ${g.fullName} — заценила конверт, просто огонь 🔥`;
+        }
+        const saunaText = config.saunaOptions[sauna].shortText;
+        return `Привет, Настя! Это ${g.fullName} — заценила конверт, просто огонь 🔥 По формату: ${attText}. По сауне: ${saunaText}`;
+      }
       if (attendance === "decline") {
         return `Привет, Настя! Это ${g.fullName}. По 9 января: ${attText}`;
       }

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#071913" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Закрытая встреча • 9 января</title>
+    <meta
+      name="description"
+      content="Личный конверт-приглашение на закрытую встречу в стиле нулевых — 9 января, Одесса."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Личный конверт • Закрытая встреча 9 января" />
+    <meta
+      property="og:description"
+      content="Нажми, чтобы вскрыть денежный конверт и узнать детали 9 января 💵"
+    />
+    <meta property="og:image" content="https://anastasiia-ihnat.github.io/vip-09-01/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Личный конверт • Закрытая встреча 9 января" />
+    <meta
+      name="twitter:description"
+      content="Нажми, чтобы вскрыть денежный конверт и узнать детали 9 января 💵"
+    />
+    <meta name="twitter:image" content="https://anastasiia-ihnat.github.io/vip-09-01/og-card.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="money-canvas" aria-hidden="true"></canvas>
+
+    <main class="app-shell">
+      <div class="top-badge">
+        <span class="dot"></span>
+        <span>Закрытая встреча • 09.01 • Одесса</span>
+      </div>
+
+      <!-- STAGE 1: ИНТЕРАКТИВНЫЙ ДЕНЕЖНЫЙ КОНВЕРТ -->
+      <section class="envelope-stage" id="envelope-stage" aria-label="Конверт с приглашением">
+        <h1 class="stage-eyebrow">Тебе передали конверт</h1>
+        <p class="stage-sub" id="envelope-subtitle">
+          Личный денежный конверт от Насти. Нажми, чтобы вскрыть и узнать детали 9 января.
+        </p>
+
+        <div class="envelope-scene">
+          <button
+            type="button"
+            class="envelope-button"
+            id="envelope-button"
+            aria-label="Открыть конверт с приглашением"
+          >
+            <div class="envelope-shadow"></div>
+
+            <div class="envelope-body">
+              <!-- Листик, который выезжает вверх при открытии -->
+              <div class="envelope-letter-peek">
+                <span class="peek-kicker">09.01 • 16:00 • VIP</span>
+                <p class="peek-title" id="peek-title">Тебе приглашение!</p>
+                <span class="peek-line"></span>
+                <span class="peek-meta">Водопроводный переулок, 19</span>
+              </div>
+
+              <!-- Передний карман конверта -->
+              <div class="envelope-front"></div>
+              <div class="pocket-seam"></div>
+
+              <!-- Водяные знаки $ -->
+              <span class="env-dollar-mark left">$</span>
+              <span class="env-dollar-mark right">$</span>
+
+              <!-- Красный штамп -->
+              <div class="env-stamp">Лично<br />в руки</div>
+
+              <!-- Белая наклейка с именем гостя -->
+              <div class="env-address-slip">
+                <span class="slip-caption">Адресат</span>
+                <span class="slip-name" id="slip-name">Для тебя</span>
+              </div>
+
+              <!-- Верхний клапан -->
+              <div class="envelope-flap"></div>
+
+              <!-- Золотая сургучная печать -->
+              <div class="wax-seal">
+                <span class="wax-seal-date">09.01</span>
+                <span class="wax-seal-sub">VIP</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <button type="button" class="tap-hint" id="open-envelope-cta">
+          💵 Вскрыть конверт
+        </button>
+      </section>
+
+      <!-- STAGE 2: РАЗВЁРНУТОЕ ПРИГЛАШЕНИЕ -->
+      <section class="letter-stage hidden" id="letter-stage" aria-live="polite"></section>
+
+      <!-- FALLBACK: ЕСЛИ ОТКРЫЛИ БЕЗ ?guest= -->
+      <section class="fallback-card hidden" id="fallback-stage">
+        <h1>Закрытая встреча 09.01</h1>
+        <p>
+          Похоже, эта ссылка открыта без имени гостя. Перейди по своей персональной ссылке от Насти,
+          чтобы вскрыть личный конверт с приглашением и тайной ролью!
+        </p>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

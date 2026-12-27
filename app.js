@@ -266,11 +266,12 @@
     const params = new URLSearchParams(window.location.search);
     const raw = (params.get("guest") || "").trim().toLowerCase();
     if (!raw) return null;
-    if (guests[raw]) return guests[raw];
+    const normalized = raw === "anya-spring" ? "anya" : raw;
+    if (guests[normalized]) return guests[normalized];
 
     const keys = Object.keys(guests);
     for (const k of keys) {
-      if (k.toLowerCase() === raw) return guests[k];
+      if (k.toLowerCase() === normalized) return guests[k];
     }
     return null;
   }
@@ -316,7 +317,7 @@
 
   slipNameEl.textContent = guest.envelopeLabel;
   peekTitleEl.textContent = !guest.hasRole
-    ? `Для ${guest.fullName}`
+    ? guest.envelopeLabel
     : `${guest.name}, тебя ждут!`;
   envelopeSubtitleEl.textContent = !guest.hasRole
     ? "Тёплый личный конверт от Насти — нажми, чтобы открыть."

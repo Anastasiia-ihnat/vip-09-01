@@ -435,7 +435,7 @@
       bodyHtml += `
         <div class="vibe-box" style="margin-top: 20px;">
           <h2 class="vibe-box-title">✨ Вайб и одежда: ${escapeHtml(config.vibeTitle)}</h2>
-          <p><strong>Главное — максимальный комфорт!</strong> ${escapeHtml(config.comfortRule)}</p>
+          <p><strong>Образ в стиле 2000-х обязателен (но удобство на первом месте)!</strong> ${escapeHtml(config.comfortRule)}</p>
         </div>
 
         <div class="gift-box">
@@ -549,7 +549,7 @@
       bodyHtml += `
         <div class="vibe-box">
           <h2 class="vibe-box-title">✨ Вайб и одежда: ${escapeHtml(config.vibeTitle)}</h2>
-          <p><strong>Главное — максимальный комфорт!</strong> ${escapeHtml(config.comfortRule)}</p>
+          <p><strong>Образ в стиле 2000-х обязателен (но удобство на первом месте)!</strong> ${escapeHtml(config.comfortRule)}</p>
         </div>
 
         <div class="gift-box">
@@ -592,7 +592,7 @@
             </div>
 
             <div class="dossier-block">
-              <h3 class="dossier-block-title">Лёгкий штрих в образе (по желанию)</h3>
+              <h3 class="dossier-block-title">Твой образ 2000-х под роль (обязательно, но удобно)</h3>
               <p class="dossier-text">${escapeHtml(g.styleHint)}</p>
             </div>
 
